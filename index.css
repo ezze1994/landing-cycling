@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  -ms-overflow-style: none;  /* IE */
+  scrollbar-width: none;     /* Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+:root {
+  --primary: #c8ff00;
+  --dark: #050508;
+  --white: #ffffff;
+  --muted: #b8b8b8;
+}
+
+/* HERO */
+.hero-pro {
+  position: relative;
+  min-height: 100vh;
+  padding: 42px 70px 40px;
+  background:
+    linear-gradient(90deg, rgba(5,5,8,0.98) 0%, rgba(5,5,8,0.88) 32%, rgba(5,5,8,0.35) 65%, rgba(5,5,8,0.12) 100%),
+    url("src/spinning.png") 70% 40% / cover no-repeat;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* NAV OCULTO / MINIMAL */
+.navbar {
+  position: absolute;
+  top: 30px;
+  right: 60px;
+  z-index: 5;
+}
+
+.navbar h2 {
+  font-size: 18px;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.nav-links,
+.nav-btn {
+  display: none;
+}
+
+/* CONTENIDO HERO */
+.hero-info {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin-top: 28px; /* antes 70 o 90 */
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-weight: 900;
+  font-size: 22px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.hero-info h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(52px, 6vw, 86px);
+  line-height: .9;
+  letter-spacing: -2px;
+  max-width: 560px;
+  color: white;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.9);
+}
+
+.hero-info h1 span {
+  color: var(--primary);
+  text-shadow: 0 0 25px rgba(200,255,0,0.45);
+}
+
+.hero-desc {
+    margin-top: 8px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
+  max-width: 480px;
+  color: white;
+}
+
+/* BOTÓN */
+.btn-main {
+    margin-top: 10px;
+  display: inline-block;
+  background: var(--primary);
+  color: #080808;
+  padding: 18px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 0 0 35px rgba(200,255,0,0.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 55px rgba(200,255,0,0.55);
+}
+
+/* PRUEBA SOCIAL */
+.social-proof {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+}
+
+.social-proof span {
+  font-size: 28px;
+}
+
+.social-proof strong {
+  color: var(--primary);
+}
+
+/* CARDS */
+.feature-bar {
+  position: relative;
+  width: calc(100% - 40px);
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 5;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.feature {
+    margin-top: 10px;
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 105px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: rgba(8, 10, 15, 0.72);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+}
+
+.icon {
+  color: var(--primary);
+  font-size: 42px;
+  text-shadow: 0 0 22px rgba(200,255,0,0.45);
+}
+
+.feature h3 {
+  color: white;
+  font-size: 17px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.feature p {
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.feature::after {
+  display: none;
+}
+/* Footer*/
+.footer {
+  background: #050508;
+  color: white;
+  text-align: center;
+  padding: 24px 20px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer p:last-child {
+  color: var(--primary);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-pro {
+    padding: 28px 24px 80px;
+    background:
+      linear-gradient(90deg, rgba(5,5,8,0.98) 0%, rgba(5,5,8,0.82) 100%),
+      url("scr/spinning.png") center/cover no-repeat;
+  }
+
+  .hero-info {
+    margin-top: 80px;
+  }
+
+  .hero-info h1 {
+    font-size: 58px;
+    letter-spacing: -2px;
+  }
+
+  .feature-bar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature {
+    min-height: 90px;
+  }
+}
